@@ -1,9 +1,12 @@
 {
   "audit_date": "2026-12-06",
+  "sample_size": 5,
   "mode": "synchronous_async_disabled",
   "stt_engine": "faster-whisper-1.2.1-small.en-cpu-int8",
   "tts_engine": "edge-tts-7.3.1",
-  "per_request_timeout_ms": 30000,
+  "per_http_request_timeout_ms": 30000,
+  "timeout_scope": "per_http_request_not_enclosing_send_message_afc_span",
+  "audio_dispatch_definition": "hand_off_to_sounddevice_not_speaker_onset",
   "verified_synchronous_metrics_sec": {
     "whisper_decode_range": [2.91, 3.55],
     "endpointing_range": [1.545, 1.6],
@@ -13,7 +16,7 @@
     "prior_unbounded_spike_nov_27": 321.647
   },
   "open_defects": [
-    "total_cascade_latency_exceeds_per_request_timeout_on_504_retries",
+    "total_cascade_latency_exceeds_http_timeout_across_504_retries_and_afc_loops",
     "edge_tts_intermittent_NoAudioReceived",
     "async_sentence_streaming_unverified_live",
     "whisper_ambient_phrase_false_triggers"
