@@ -11,7 +11,7 @@ Because my paid evaluation work (LLM benchmarks, ~20ms ASR/audio alignment, and 
 | # | Case Study | What It Covers | Files |
 | :--- | :--- | :--- | :--- |
 | **01** | **Voice AI Clinic Receptionist Audit** | TTS text-normalization bugs, barge-in context drops, policy hallucination, escalation failure, prompt patch | [Audit](./01-voice-agent-qa/README.md) · [Rubric JSON](./01-voice-agent-qa/rubric.json) |
-| **02** | **SaaS Billing & Refund Bot Audit** | *(Next)* KB policy drift, premature closing, Tier 2 escalation routing, missing macro detection | `02-support-bot-qa/` |
+| **02** | **SaaS Billing & Refund Bot Audit** | KB policy drift, premature closing, Tier 2 escalation routing, missing macro detection | [Audit](./02-support-bot-qa/README.md) · [Rubric JSON](./02-support-bot-qa/rubric.json) |
 | **03** | **DOT Voice Assistant Architecture & QA** | *(Next)* Sequential Gemini fallback cascade, mutating-tool safety latch, `performance.jsonl` latency & TTS audit | `03-dot-voice-assistant/` |
 
 ## Evaluation Background (Summary)
