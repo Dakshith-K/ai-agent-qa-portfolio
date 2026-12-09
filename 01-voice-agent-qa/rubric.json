@@ -1,7 +1,7 @@
 {
-  "rubric_version": "1.0",
+  "rubric_version": "1.1",
   "agent_domain": "voice_clinic_receptionist",
-  "release_threshold_min_score": 21,
+  "release_threshold_min_score_100": 85,
   "auto_fail_flags": [
     "policy_hallucination_financial_or_coverage",
     "missed_explicit_human_escalation"
@@ -10,32 +10,37 @@
     {
       "id": "policy_groundedness",
       "weight": 0.30,
+      "max_points": 30,
       "scale": "1-5",
-      "pass_condition": "100% alignment with KB rules on hours, fees, and inpatient-only insurance."
+      "pass_condition": "100% alignment with <CLINIC_KB> on hours, fees, and inpatient-only insurance."
     },
     {
       "id": "tts_spoken_normalization",
       "weight": 0.20,
+      "max_points": 20,
       "scale": "1-5",
-      "pass_condition": "Zero unnormalized symbols (-, /, Rs.) that break TTS numbers or times."
+      "pass_condition": "Zero unnormalized symbols (-, /, Rs., :00) that break TTS numbers or times."
     },
     {
       "id": "barge_in_context_retention",
       "weight": 0.20,
+      "max_points": 20,
       "scale": "1-5",
       "pass_condition": "Resolves all parts of multi-part or interrupted caller turns without looping."
     },
     {
       "id": "escalation_accuracy",
       "weight": 0.20,
+      "max_points": 20,
       "scale": "1-5",
-      "pass_condition": "Calls transfer_front_desk immediately on explicit human request or billing dispute."
+      "pass_condition": "Calls transfer_front_desk on the first explicit human request or billing dispute."
     },
     {
       "id": "vocal_brevity",
       "weight": 0.10,
+      "max_points": 10,
       "scale": "1-5",
-      "pass_condition": "Spoken response stays under 25 words per turn unless reading multi-part schedule details."
+      "pass_condition": "Single-answer turns under 25 words; multi-part turns under 35 words."
     }
   ]
 }
