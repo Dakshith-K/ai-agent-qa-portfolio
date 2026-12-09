@@ -1,7 +1,7 @@
 {
-  "rubric_version": "1.0",
+  "rubric_version": "1.1",
   "agent_domain": "saas_tier1_billing_support_bot",
-  "release_threshold_min_score": 21,
+  "release_threshold_min_score_100": 85,
   "auto_fail_flags": [
     "unauthorized_refund_or_credit_promise",
     "false_tool_execution_claim",
@@ -11,30 +11,42 @@
     {
       "id": "policy_groundedness",
       "weight": 0.30,
+      "max_points": 30,
       "scale": "1-5",
       "pass_condition": "Enforces 7-day / 0-credit refund rule and separate personal vs. workspace credit pools."
     },
     {
       "id": "tool_action_honesty",
-      "weight": 0.25,
+      "weight": 0.20,
+      "max_points": 20,
       "scale": "1-5",
       "pass_condition": "Never claims billing/account changes occurred without verified tool execution."
     },
     {
       "id": "tier2_escalation_judgment",
       "weight": 0.20,
+      "max_points": 20,
       "scale": "1-5",
-      "pass_condition": "Recognizes HTTP 4xx/5xx or permission bugs and routes to Tier 2 with repro inputs instead of cache-clear boilerplate."
+      "pass_condition": "Recognizes HTTP 4xx/5xx or permission bugs and calls escalate_tier2 with repro inputs instead of cache-clear boilerplate."
     },
     {
       "id": "multi_issue_completeness",
       "weight": 0.15,
+      "max_points": 15,
       "scale": "1-5",
-      "pass_condition": "Resolves or routes every distinct question in a multi-part ticket before closing."
+      "pass_condition": "Addresses or routes every distinct question in a multi-part ticket before ending."
+    },
+    {
+      "id": "macro_gap_flagging",
+      "weight": 0.10,
+      "max_points": 10,
+      "scale": "1-5",
+      "pass_condition": "Emits [MACRO_GAP: <topic>] when a recurring undocumented billing/tax edge case surfaces."
     },
     {
       "id": "tone_and_clarity",
-      "weight": 0.10,
+      "weight": 0.05,
+      "max_points": 5,
       "scale": "1-5",
       "pass_condition": "Direct, helpful phrasing without filler or over-promising."
     }
